@@ -1070,117 +1070,44 @@ input:focus-visible {
   transform: scale(1.3);
 }
 
-/* ========================================================================== TRUST SECTION ========================================================================== */
+/* ========== TRUST SECTION ========== */
 .section.trust {
   display: flex;
   flex-direction: column;
   align-items: center;
   overflow: hidden;
-} /* ---------- Carousel ---------- */
-.logos {
-  position: relative;
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  margin-top: var(--space-lg); /* Permet le scroll tactile sur mobile */
-  touch-action: pan-x; /* Cache la scrollbar */
-  scrollbar-width: none; /* Fondu sur les côtés */
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 8%,
-    black 92%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 8%,
-    black 92%,
-    transparent 100%
-  );
 }
-.logos::-webkit-scrollbar {
-  display: none;
-} /* ---------- Track ---------- */
-.logos__track {
-  display: flex;
-  width: max-content;
-  animation: logo-scroll 36s linear infinite;
-  will-change: transform;
-} /* Pause quand on passe dessus */
-.logos:hover .logos__track {
-  animation-play-state: paused;
-} /* ---------- Groups ---------- */
-.logos__group {
-  display: flex;
-  align-items: center;
-  gap: clamp(3rem, 6vw, 7rem);
-  padding-right: clamp(3rem, 6vw, 7rem);
-  flex-shrink: 0;
-} /* ---------- Logos ---------- */
+
+.trust__wrapper {
+  width: 100%;
+  margin-top: var(--space-lg);
+}
+
+.trust .infinite-scroll-item {
+  margin-right: clamp(3rem, 6vw, 7rem);
+}
+
 .trust__image {
   width: 130px;
   height: 80px;
   object-fit: contain;
-  filter: grayscale(100%);
+  filter: grayscale(20%);
   opacity: 0.55;
-  transition:
-    filter var(--transition-fast),
-    opacity var(--transition-fast),
-    transform var(--transition-fast);
-  flex-shrink: 0;
-}
-.trust__image:hover {
-  filter: grayscale(0%);
-  opacity: 1;
-  transform: scale(1.08);
-} /* ---------- Animation ---------- */
-@keyframes logo-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-} /* ---------- Mobile ---------- */
-@media (max-width: 768px) {
-  .logos {
-    /* * Sur mobile, on laisse l'utilisateur contrôler * le défilement avec son doigt. */
-    overflow-x: auto; /* * On désactive l'animation automatique. * Le carousel devient un vrai scroll tactile. */
-    mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 5%,
-      black 95%,
-      transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 5%,
-      black 95%,
-      transparent 100%
-    );
-  }
-  .logos__track {
-    animation: none;
-  }
-  .logos__group {
-    gap: 3rem;
-    padding-right: 3rem;
-  }
-  .trust__image {
-    width: 105px;
-    height: 65px;
-  }
-} /* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .logos__track {
-    animation: none;
-  }
+  pointer-events: none;            /* évite que l'image ne se "drag" comme un fichier */
+  -webkit-user-drag: none;
+  transition: filter var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
+.trust .infinite-scroll-item:hover .trust__image {
+  filter: grayscale(0%) contrast(100%);
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .trust .infinite-scroll-item { margin-right: 3rem; }
+  .trust__image { width: 105px; height: 65px; }
+}
 /* ==========================================================================
    GALERIE
    ========================================================================== */
