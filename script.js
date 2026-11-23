@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGallerySlider();
   initInstagramVideos();
   initScrollReveal();
+  initLogosCarousel()
   document.getElementById('current-year').textContent = new Date().getFullYear();
 });
 
@@ -374,4 +375,19 @@ function initCollectionFilters() {
     if (document.readyState === 'complete') goToGallery();
     else window.addEventListener('load', goToGallery, { once: true });
   }
+}
+
+function initLogosCarousel() {
+  const el = document.getElementById('logos-carousel');
+  if (!el || typeof InfiniteScrollCarousel === 'undefined') return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover)').matches;
+
+  new InfiniteScrollCarousel('#logos-carousel', {
+    speed: reduced ? 0 : 40,        // défile tout le temps, tout seul
+    pauseOnHover: canHover,         // pause au survol sur desktop seulement
+    fadeColor: '#faf6ee',           // = --color-cream, fond de la section
+    fadeWidth: 120
+  });
 }
