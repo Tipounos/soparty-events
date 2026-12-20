@@ -48,18 +48,19 @@ function initHeroTypewriter() {
   const el = document.getElementById('heroTypewriter');
   if (!el) return;
 
-  // Liste des mots qui défilent (reprend les 4 prestations de la section Collections)
-  const words = ['célébrations', 'événements', 'moments'];
+  // Mots lus dans textes.json (via i18n.js), avec repli en français
+  const FALLBACK = ['célébrations', 'événements', 'moments'];
+  const getWords = () => window.i18n?.t('hero.words') || FALLBACK;
 
-  const TYPING_SPEED = 100;       // ms entre chaque lettre tapée
-  const ERASING_SPEED = 60;      // ms entre chaque lettre effacée
-  const PAUSE_AFTER_WORD = 1600; // ms de pause une fois le mot complet
-  const PAUSE_BEFORE_NEXT = 300; // ms de pause une fois le mot effacé
+  const TYPING_SPEED = 100;
+  const ERASING_SPEED = 60;
+  const PAUSE_AFTER_WORD = 1600;
+  const PAUSE_BEFORE_NEXT = 300;
 
-  // Respecte les préférences d'accessibilité : pas d'animation, mot fixe
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) {
-    el.textContent = words[0];
+    el.textContent = getWords()[0];
+    document.addEventListener('langchange', () => { el.textContent = getWords()[0]; });
     return;
   }
 
@@ -68,25 +69,22 @@ function initHeroTypewriter() {
   let isDeleting = false;
 
   function tick() {
-    const currentWord = words[wordIndex];
+    const words = getWords();
+    const currentWord = words[wordIndex % words.length];
 
     if (!isDeleting) {
-      // Phase d'écriture
       charIndex++;
       el.textContent = currentWord.slice(0, charIndex);
-
-      if (charIndex === currentWord.length) {
+      if (charIndex >= currentWord.length) {
         isDeleting = true;
         setTimeout(tick, PAUSE_AFTER_WORD);
         return;
       }
       setTimeout(tick, TYPING_SPEED);
     } else {
-      // Phase d'effacement
       charIndex--;
-      el.textContent = currentWord.slice(0, charIndex);
-
-      if (charIndex === 0) {
+      el.textContent = currentWord.slice(0, Math.max(charIndex, 0));
+      if (charIndex <= 0) {
         isDeleting = false;
         wordIndex = (wordIndex + 1) % words.length;
         setTimeout(tick, PAUSE_BEFORE_NEXT);
