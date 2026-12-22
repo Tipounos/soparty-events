@@ -1,0 +1,94 @@
+/* ==========================================================================
+   AVIS — carrousel + Voir plus / Voir moins (à charger après style.css)
+   ========================================================================== */
+
+.reviews__carousel {
+  position: relative;
+  margin-top: var(--space-lg);
+}
+
+.reviews__grid {
+  margin-top: 0;
+  align-items: flex-start; /* déplier un avis n'étire pas les autres */
+}
+
+/* 2 avis visibles sur ordinateur, 1 sur mobile */
+.reviews__grid .review-card {
+  flex: 0 0 calc((100% - var(--space-md)) / 2);
+  min-width: 0;
+  max-width: none;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 800px) {
+  .reviews__grid .review-card {
+    flex-basis: 100%;
+  }
+}
+
+.review-card__text.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5; /* nombre de lignes avant « Voir plus » */
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.review-card__toggle {
+  margin-top: var(--space-sm);
+  padding: 0.25em 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-gold-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.review-card__toggle[hidden],
+.reviews__arrow[hidden] {
+  display: none;
+}
+
+.reviews__arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  box-shadow: var(--shadow-soft);
+}
+
+.reviews__arrow svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reviews__arrow:hover {
+  background: var(--color-gold-dark);
+}
+
+.reviews__arrow:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.reviews__arrow--prev {
+  left: -21px;
+}
+
+.reviews__arrow--next {
+  right: -21px;
+}
+
+@media (max-width: 640px) {
+  .reviews__arrow--prev {
+    left: -16px;
+  }
+  .reviews__arrow--next {
+    right: -16px;
+  }
+}

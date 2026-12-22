@@ -550,7 +550,7 @@ input:focus-visible {
 
 /* Flèches de navigation — masquées sur mobile (on garde le swipe tactile) */
 .carousel__arrow {
-  display: none;
+  display: flex;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -606,12 +606,6 @@ input:focus-visible {
 .carousel__arrow.disabled {
   opacity: 0.3;
   pointer-events: none;
-}
-
-@media (min-width: 900px) {
-  .carousel__arrow {
-    display: flex;
-  }
 }
 
 .carousel__track {
@@ -884,6 +878,7 @@ input:focus-visible {
   font-style: italic;
   font-size: 1.2rem;
   color: var(--color-gold-light);
+  margin-bottom: 1.2rem;
 }
 
 /* ==========================================================================
